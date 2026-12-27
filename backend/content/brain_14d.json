@@ -1,0 +1,156 @@
+[
+  {
+    "day": 1,
+    "theme": "Mantiq va tezlik",
+    "questions": [
+      {"text": "2, 4, 8, 16, ? — qatorni davom ettiring.", "options": ["24", "30", "32", "36"], "correct": 2},
+      {"text": "Qaysi biri og'irroq: 1 kg paxta yoki 1 kg temir?", "options": ["Paxta", "Temir", "Ikkalasi teng", "Bilib bo'lmaydi"], "correct": 2},
+      {"text": "5 ta mashina 5 daqiqada 5 ta detal yasaydi. 100 ta mashina 100 ta detalni necha daqiqada yasaydi?", "options": ["5 daqiqa", "20 daqiqa", "100 daqiqa", "1 daqiqa"], "correct": 0},
+      {"text": "Soat 3:00 da soat mili va daqiqa mili orasidagi burchak necha daraja?", "options": ["45°", "60°", "90°", "120°"], "correct": 2},
+      {"text": "Bir cholning 7 ta o'g'li bor. Har bir o'g'ilning bittadan singlisi bor. Cholning nechta farzandi bor?", "options": ["7 ta", "8 ta", "14 ta", "15 ta"], "correct": 1}
+    ]
+  },
+  {
+    "day": 2,
+    "theme": "Mantiq va tezlik",
+    "questions": [
+      {"text": "O'zbekistonning poytaxti qaysi shahar?", "options": ["Samarqand", "Buxoro", "Toshkent", "Nukus"], "correct": 2},
+      {"text": "O'zbekiston nechta viloyatdan iborat?", "options": ["10 ta", "12 ta", "13 ta", "14 ta"], "correct": 1},
+      {"text": "Amir Temur qaysi yilda tug'ilgan?", "options": ["1326", "1336", "1346", "1361"], "correct": 1},
+      {"text": "O'zbekiston Mustaqillik kuni qaysi sana?", "options": ["1-sentabr", "8-dekabr", "9-may", "31-avgust"], "correct": 0},
+      {"text": "«Xamsa» asarining muallifi kim?", "options": ["Alisher Navoiy", "Zahiriddin Muhammad Bobur", "Al-Xorazmiy", "Abdulla Qodiriy"], "correct": 0}
+    ]
+  },
+  {
+    "day": 3,
+    "theme": "Mantiq va tezlik",
+    "questions": [
+      {"text": "7 × 8 = ?", "options": ["54", "56", "58", "64"], "correct": 1},
+      {"text": "200 ning 15 foizi nechaga teng?", "options": ["15", "20", "30", "40"], "correct": 2},
+      {"text": "12 ning kvadrati nechaga teng?", "options": ["124", "132", "144", "156"], "correct": 2},
+      {"text": "3! (uch faktorial) nechaga teng?", "options": ["3", "6", "9", "12"], "correct": 1},
+      {"text": "Sonning yarmi 18 bo'lsa, o'sha sonning choragi nechaga teng?", "options": ["6", "9", "18", "36"], "correct": 1}
+    ]
+  },
+  {
+    "day": 4,
+    "theme": "Mantiq va tezlik",
+    "questions": [
+      {"text": "Barcha mushuklar sut ichadi. Murod sut ichmaydi. Bundan qanday xulosa chiqadi?", "options": ["Murod — mushuk", "Murod — mushuk emas", "Murod hech narsa ichmaydi", "Xulosa chiqarib bo'lmaydi"], "correct": 1},
+      {"text": "1, 1, 2, 3, 5, 8, ? — qatorni davom ettiring.", "options": ["10", "11", "13", "15"], "correct": 2},
+      {"text": "1 dan 100 gacha sonlar yozilganda «9» raqami necha marta uchraydi?", "options": ["10", "18", "19", "20"], "correct": 3},
+      {"text": "Ikki ota va ikki o'g'il 3 ta olmani teng bo'lib olishdi — har biriga bittadan tegdi. Bu qanday bo'lishi mumkin?", "options": ["Ular 3 kishi: bobo, ota va o'g'il", "Bittasi olmani yemadi", "Olmalar yarimtadan edi", "Bu imkonsiz"], "correct": 0},
+      {"text": "Qaysi biri boshqalardan farq qiladi?", "options": ["Olma", "Nok", "Sabzi", "Uzum"], "correct": 2}
+    ]
+  },
+  {
+    "day": 5,
+    "theme": "Mantiq va tezlik",
+    "questions": [
+      {"text": "Dunyodagi eng katta okean qaysi?", "options": ["Atlantika okeani", "Tinch okeani", "Hind okeani", "Shimoliy Muz okeani"], "correct": 1},
+      {"text": "Dunyodagi eng baland tog' cho'qqisi qaysi?", "options": ["Elbrus", "Kilimanjaro", "Everest (Jomolungma)", "Monblan"], "correct": 2},
+      {"text": "Poytaxti Tokio bo'lgan davlat qaysi?", "options": ["Xitoy", "Janubiy Koreya", "Yaponiya", "Vyetnam"], "correct": 2},
+      {"text": "Sahroi Kabir qaysi qit'ada joylashgan?", "options": ["Osiyo", "Afrika", "Avstraliya", "Janubiy Amerika"], "correct": 1},
+      {"text": "Fransiyaning poytaxti qaysi shahar?", "options": ["Lion", "Marsel", "Parij", "Nitsa"], "correct": 2}
+    ]
+  },
+  {
+    "day": 6,
+    "theme": "Mantiq va tezlik",
+    "questions": [
+      {"text": "Suvning kimyoviy formulasi qanday?", "options": ["CO2", "H2O", "O2", "NaCl"], "correct": 1},
+      {"text": "Quyoshga eng yaqin sayyora qaysi?", "options": ["Venera", "Yer", "Merkuriy", "Mars"], "correct": 2},
+      {"text": "Inson tanasidagi eng katta organ qaysi?", "options": ["Jigar", "Teri", "O'pka", "Yurak"], "correct": 1},
+      {"text": "Yorug'likning vakuumdagi tezligi taxminan qancha?", "options": ["300 km/s", "3 000 km/s", "30 000 km/s", "300 000 km/s"], "correct": 3},
+      {"text": "O'simliklar fotosintez uchun qaysi gazdan foydalanadi?", "options": ["Kislorod", "Azot", "Karbonat angidrid", "Vodorod"], "correct": 2}
+    ]
+  },
+  {
+    "day": 7,
+    "theme": "Mantiq va tezlik",
+    "questions": [
+      {"text": "Bir yilda nechta oyning kunlari 28 kundan kam bo'ladi?", "options": ["0 ta", "1 ta", "2 ta", "4 ta"], "correct": 0},
+      {"text": "1 dan 10 gacha sonlar yig'indisi nechaga teng?", "options": ["45", "50", "55", "60"], "correct": 2},
+      {"text": "Qaysi hayvon sut emizuvchi emas?", "options": ["Kit", "Delfin", "Akula", "Yarasa"], "correct": 2},
+      {"text": "Bir soatda necha soniya bor?", "options": ["60", "600", "3600", "7200"], "correct": 2},
+      {"text": "Poytaxti Rim bo'lgan davlat qaysi?", "options": ["Ispaniya", "Italiya", "Gretsiya", "Portugaliya"], "correct": 1}
+    ]
+  },
+  {
+    "day": 8,
+    "theme": "Tarix va ilm",
+    "questions": [
+      {"text": "«Al-jabr» asarini yozgan buyuk olim kim?", "options": ["Ibn Sino", "Al-Xorazmiy", "Al-Beruniy", "Mirzo Ulug'bek"], "correct": 1},
+      {"text": "Mirzo Ulug'bek qaysi sohada mashhur olim bo'lgan?", "options": ["Tibbiyot", "Astronomiya", "Tilshunoslik", "Kimyo"], "correct": 1},
+      {"text": "Amir Temur davlatining poytaxti qaysi shahar edi?", "options": ["Buxoro", "Xiva", "Samarqand", "Toshkent"], "correct": 2},
+      {"text": "Bobur Hindistonda qaysi sulolaga asos solgan?", "options": ["Somoniylar", "Boburiylar", "Temuriylar", "Ahamoniylar"], "correct": 1},
+      {"text": "Abu Rayhon Beruniy qaysi shaharda tug'ilgan?", "options": ["Kat", "Buxoro", "Hirot", "Samarqand"], "correct": 0}
+    ]
+  },
+  {
+    "day": 9,
+    "theme": "Tarix va ilm",
+    "questions": [
+      {"text": "«Issiq — sovuq», «baland — past», «keng — ?»", "options": ["uzun", "tor", "yupqa", "kichik"], "correct": 1},
+      {"text": "Qaysi so'zda 4 ta harf bor?", "options": ["Kitob", "Uy", "Daraxt", "Qalam"], "correct": 3},
+      {"text": "Qaysi biri ko'plik qo'shimchasi?", "options": ["-chi", "-lar", "-li", "-siz"], "correct": 1},
+      {"text": "«Qissa», «roman», «doston» — bular nima?", "options": ["Adabiy janrlar", "Grammatik qoidalar", "Musiqa asboblari", "Matematik tushunchalar"], "correct": 0},
+      {"text": "Alisher Navoiyning «Xamsa»si nechta dostondan iborat?", "options": ["3 ta", "4 ta", "5 ta", "7 ta"], "correct": 2}
+    ]
+  },
+  {
+    "day": 10,
+    "theme": "Tarix va ilm",
+    "questions": [
+      {"text": "Bir daraxtda 10 ta qush o'tirgan edi. Ovchi bittasini otib tushirdi. Daraxtda nechta qush qoldi?", "options": ["9 ta", "10 ta", "5 ta", "0 ta"], "correct": 3},
+      {"text": "Kecha dushanba bo'lsa, ertaga qaysi kun bo'ladi?", "options": ["Seshanba", "Chorshanba", "Payshanba", "Yakshanba"], "correct": 1},
+      {"text": "2, 6, 12, 20, 30, ? — qatorni davom ettiring.", "options": ["36", "40", "42", "44"], "correct": 2},
+      {"text": "Soat 12:00 da soat va daqiqa millari ustma-ust tushadi. Ular keyingi safar qachon ustma-ust tushadi?", "options": ["12:55", "13:00", "13:05", "13:30"], "correct": 2},
+      {"text": "Uchta mushuk 3 daqiqada 3 ta sichqon tutsa, 100 ta mushuk 100 ta sichqonni necha daqiqada tutadi?", "options": ["3 daqiqa", "33 daqiqa", "100 daqiqa", "1 daqiqa"], "correct": 0}
+    ]
+  },
+  {
+    "day": 11,
+    "theme": "Tarix va ilm",
+    "questions": [
+      {"text": "Qaysi sayyora «Qizil sayyora» deb ataladi?", "options": ["Venera", "Mars", "Yupiter", "Merkuriy"], "correct": 1},
+      {"text": "Yer Quyosh atrofini taxminan qancha vaqtda aylanib chiqadi?", "options": ["24 kunda", "30 kunda", "365 kunda", "1000 kunda"], "correct": 2},
+      {"text": "Oyda odam birinchi bo'lib qaysi yili oyoq qo'ygan?", "options": ["1957", "1961", "1969", "1972"], "correct": 2},
+      {"text": "Dunyodagi eng katta sut emizuvchi hayvon qaysi?", "options": ["Fil", "Ko'k kit", "Jirafa", "Oq ayiq"], "correct": 1},
+      {"text": "Dunyodagi eng baland daraxt turi qaysi?", "options": ["Sekvoya", "Eman", "Terak", "Palma"], "correct": 0}
+    ]
+  },
+  {
+    "day": 12,
+    "theme": "Tarix va ilm",
+    "questions": [
+      {"text": "Futbol jamoasi maydonda nechta o'yinchi bilan o'ynaydi?", "options": ["9", "10", "11", "12"], "correct": 2},
+      {"text": "Olimpiya o'yinlari necha yilda bir marta o'tkaziladi?", "options": ["2", "3", "4", "5"], "correct": 2},
+      {"text": "Qaysi sportda hisob «set»lar bo'yicha yuritiladi?", "options": ["Futbol", "Tennis", "Boks", "Suzish"], "correct": 1},
+      {"text": "Besh kurash nechta sport turidan iborat?", "options": ["3", "4", "5", "7"], "correct": 2},
+      {"text": "FIFA Jahon chempionati necha yilda bir marta o'tkaziladi?", "options": ["2", "3", "4", "6"], "correct": 2}
+    ]
+  },
+  {
+    "day": 13,
+    "theme": "Tarix va ilm",
+    "questions": [
+      {"text": "HTML qisqartmasi nimani anglatadi?", "options": ["HyperText Markup Language", "Home Tool Markup Language", "High Tech Modern Language", "Hyperlink Text Machine Language"], "correct": 0},
+      {"text": "Kompyuterning «miyasi» deb ataluvchi qism qaysi?", "options": ["Monitor", "Protsessor", "Klaviatura", "Printer"], "correct": 1},
+      {"text": "1 kilobayt necha baytga teng?", "options": ["1000", "1024", "512", "2048"], "correct": 1},
+      {"text": "Telegram messenjeriga kim asos solgan?", "options": ["Mark Zuckerberg", "Pavel Durov", "Jack Dorsey", "Bill Gates"], "correct": 1},
+      {"text": "URL nima?", "options": ["Veb-manzil", "Fayl formati", "Dasturlash tili", "Kompyuter virusi"], "correct": 0}
+    ]
+  },
+  {
+    "day": 14,
+    "theme": "Tarix va ilm",
+    "questions": [
+      {"text": "1 soat 15 daqiqa necha daqiqaga teng?", "options": ["65", "70", "75", "85"], "correct": 2},
+      {"text": "Qaysi son har qanday songa ko'paytirilsa, natija o'sha songa teng bo'ladi?", "options": ["0", "1", "2", "10"], "correct": 1},
+      {"text": "Yarim metr necha santimetrga teng?", "options": ["5", "25", "50", "100"], "correct": 2},
+      {"text": "Qaysi yil kabisa yili?", "options": ["2023", "2024", "2026", "2027"], "correct": 1},
+      {"text": "Bir haftada necha daqiqa bor?", "options": ["1440", "7200", "10080", "604800"], "correct": 2}
+    ]
+  }
+]

@@ -1,0 +1,30 @@
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
+
+const apiTarget = process.env.VITE_DEV_API_TARGET || 'http://127.0.0.1:8000'
+const port = Number(process.env.PORT) || 3000
+
+export default defineConfig({
+  plugins: [react(), tailwindcss()],
+  server: {
+    host: true,
+    port,
+    strictPort: true,
+    allowedHosts: true,
+    proxy: {
+      '/api': { target: apiTarget, changeOrigin: true },
+      '/health': { target: apiTarget, changeOrigin: true },
+    },
+  },
+  preview: {
+    host: true,
+    port,
+    strictPort: true,
+    allowedHosts: true,
+    proxy: {
+      '/api': { target: apiTarget, changeOrigin: true },
+      '/health': { target: apiTarget, changeOrigin: true },
+    },
+  },
+})

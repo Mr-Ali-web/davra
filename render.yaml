@@ -1,0 +1,34 @@
+services:
+  - type: web
+    name: davra-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.2"
+      - key: APP_ENV
+        value: production
+      - key: ALLOW_DEV_AUTH
+        value: "0"
+      - key: DATABASE_URL
+        sync: false
+      - key: DAVRA_API
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ADMIN_TELEGRAM_IDS
+        sync: false
+      - key: BOT_USERNAME
+        value: Davraga_bot
+      - key: WEB_APP_URL
+        sync: false
+      - key: TELEGRAM_WEBHOOK_SECRET
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: APP_TIMEZONE
+        value: Asia/Tashkent

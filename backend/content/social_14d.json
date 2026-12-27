@@ -1,0 +1,16 @@
+[
+  {"day": 1, "theme": "Birga tanlaymiz", "text": "Crew'ingizning ko'pchiligi qaysi taomni tanlaydi?", "options": ["Osh", "Shashlik", "Pizza", "Lavash"]},
+  {"day": 2, "theme": "Birga tanlaymiz", "text": "Bo'sh vaqtingizda ko'proq nima qilasiz?", "options": ["Serial tomosha qilaman", "O'yin o'ynayman", "Uxlayman", "Do'stlar bilan sayr qilaman"]},
+  {"day": 3, "theme": "Birga tanlaymiz", "text": "Qaysi fasl sizga eng yoqadi?", "options": ["Bahor", "Yoz", "Kuz", "Qish"]},
+  {"day": 4, "theme": "Birga tanlaymiz", "text": "Smartfonda qaysi ilovani ko'proq ishlatasiz?", "options": ["Telegram", "Instagram", "YouTube", "TikTok"]},
+  {"day": 5, "theme": "Birga tanlaymiz", "text": "Ertalab uyg'ongach birinchi nima qilasiz?", "options": ["Telefonni tekshiraman", "Yuzimni yuvaman", "Yana uxlayman", "Choy damlayman"]},
+  {"day": 6, "theme": "Birga tanlaymiz", "text": "Uyda qaysi hayvon bo'lsa yoqadi?", "options": ["Mushuk", "It", "To'tiqush", "Hech qaysi"]},
+  {"day": 7, "theme": "Birga tanlaymiz", "text": "Shaharda qaysi transport qulayroq?", "options": ["Metro", "Avtobus", "Taksi", "Piyoda yurish"]},
+  {"day": 8, "theme": "Kayfiyat va odatlar", "text": "Imtihonga qanday tayyorlanasiz?", "options": ["Oxirgi kechada", "Har kuni oz-ozdan", "Do'stlar bilan", "Tayyorlanmayman"]},
+  {"day": 9, "theme": "Kayfiyat va odatlar", "text": "Qaysi sport turini ko'rish yoqadi?", "options": ["Futbol", "Basketbol", "Boks", "Tennis"]},
+  {"day": 10, "theme": "Kayfiyat va odatlar", "text": "Kechki ovqatga nima tanlaysiz?", "options": ["Osh", "Shashlik", "Fast food", "Salat"]},
+  {"day": 11, "theme": "Kayfiyat va odatlar", "text": "Qaysi rang sizga ko'proq mos?", "options": ["Qora", "Oq", "Ko'k", "Qizil"]},
+  {"day": 12, "theme": "Kayfiyat va odatlar", "text": "Dam olishga qayerga borasiz?", "options": ["Tog'ga", "Dengizga", "Boshqa shaharlarga", "Uyda qolaman"]},
+  {"day": 13, "theme": "Kayfiyat va odatlar", "text": "Telefoningiz necha foiz quvvatda bo'lsa xavotir olasiz?", "options": ["50%", "30%", "10%", "Xavotirlanmayman"]},
+  {"day": 14, "theme": "Kayfiyat va odatlar", "text": "Yangi yilni qanday nishonlaysiz?", "options": ["Oilam bilan", "Do'stlar bilan", "Uyda tinch", "Sayohatda"]}
+]
