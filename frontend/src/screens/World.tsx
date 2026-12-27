@@ -45,7 +45,7 @@ export function World() {
 
   useEffect(() => {
     let alive = true
-    api<SeasonData>('/api/seasons/current')
+    api<SeasonData>('/seasons/current')
       .then((res) => {
         if (alive) setData(res)
       })

@@ -31,7 +31,7 @@ function historyLabel(duel: Duel): { text: string; cls: string } {
 }
 
 export function Arena() {
-  const { navigate, toast, refreshProfile } = useStore()
+  const { navigate, toast } = useStore()
   const [data, setData] = useState<DuelsData | null>(null)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(true)
@@ -46,7 +46,7 @@ export function Arena() {
   const load = useCallback(async () => {
     setError('')
     try {
-      const res = await api<DuelsData>('/api/duels')
+      const res = await api<DuelsData>('/duels')
       setData(res)
     } catch (err) {
       setError(errorMessage(err))
@@ -71,7 +71,7 @@ export function Arena() {
     setSearchError('')
     timer.current = window.setTimeout(async () => {
       try {
-        const res = await api<{ items: UserSearchItem[] }>(`/api/users/search?q=${encodeURIComponent(q)}`)
+        const res = await api<{ items: UserSearchItem[] }>(`/users/search?q=${encodeURIComponent(q)}`)
         setResults(res.items)
       } catch (err) {
         setSearchError(errorMessage(err))
@@ -87,7 +87,7 @@ export function Arena() {
   async function respond(duel: Duel, action: 'accept' | 'decline') {
     setBusyId(duel.id)
     try {
-      await api(`/api/duels/${duel.id}/${action}`, { method: 'POST' })
+      await api(`/duels/${duel.id}/${action}`, { method: 'POST' })
       haptic('light')
       toast(action === 'accept' ? 'Duel qabul qilindi!' : 'Duel rad etildi.', action === 'accept' ? 'success' : 'info')
       await load()
@@ -101,7 +101,7 @@ export function Arena() {
   async function challenge(userId: number) {
     setChallenging(userId)
     try {
-      await api('/api/duels', { method: 'POST', body: { opponent_id: userId } })
+      await api('/duels', { method: 'POST', body: { opponent_id: userId } })
       haptic('success')
       toast('Duel chaqiruvi yuborildi!', 'success')
       setQuery('')

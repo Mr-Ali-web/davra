@@ -17,7 +17,7 @@ export function UserProfile({ userId }: { userId: number }) {
     let alive = true
     setLoading(true)
     setError('')
-    api<PublicProfile>(`/api/users/${userId}`)
+    api<PublicProfile>(`/users/${userId}`)
       .then((res) => {
         if (alive) setProfile(res)
       })
