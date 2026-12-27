@@ -200,7 +200,7 @@ export function Chip({
   className = '',
 }: {
   children: ReactNode
-  tone?: 'neutral' | 'lime' | 'violet' | 'coral' | 'mint' | 'rose' | 'amber'
+  tone?: 'neutral' | 'lime' | 'violet' | 'coral' | 'mint' | 'rose' | 'amber' | 'sky'
   className?: string
 }) {
   const tones = {
@@ -211,6 +211,7 @@ export function Chip({
     mint: 'bg-mint/15 text-mint border-mint/25',
     rose: 'bg-rose/15 text-rose border-rose/25',
     amber: 'bg-amber/15 text-amber border-amber/25',
+    sky: 'bg-sky/15 text-sky border-sky/25',
   }[tone]
   return (
     <span

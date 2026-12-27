@@ -9,6 +9,7 @@ from ..deps import get_current_user
 from ..errors import AppError
 from ..models import User
 from ..scoring import settle_due_social, weekly_board
+from ..seasons import season_board
 from ..serializers import active_membership
 from ..timeutil import iso_week_key, local_today, parse_week, week_bounds
 
@@ -58,5 +59,25 @@ def leaderboard(
             "is_past": monday < current_monday,
         },
         "crews": crews,
+        "my_crew": my_crew,
+    }
+
+
+@router.get("/seasons/current")
+def current_season(
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+    settings: Settings = Depends(get_settings),
+) -> dict:
+    today = local_today(settings.timezone)
+    if settle_due_social(db, today, settings.social_min_participants):
+        db.commit()
+    membership = active_membership(db, user.id)
+    my_crew_id = membership.crew_id if membership is not None else None
+    board = season_board(db, today, my_crew_id)
+    my_crew = next((c for c in board["crews"] if c["is_mine"]), None)
+    return {
+        "season": board["season"],
+        "crews": board["crews"][:100],
         "my_crew": my_crew,
     }

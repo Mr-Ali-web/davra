@@ -12,7 +12,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from .config import get_settings
 from .db import get_engine, get_session_factory
 from .models import Base
-from .routers import admin, attempts, auth, bot_webhook, challenges, crews, leaderboard, me, reports
+from .routers import admin, attempts, auth, bot_webhook, challenges, crews, duels, leaderboard, me, reports, users
 from .seed import ensure_seed
 
 logger = logging.getLogger("davra")
@@ -76,6 +76,8 @@ def create_app() -> FastAPI:
         challenges.router,
         attempts.router,
         leaderboard.router,
+        duels.router,
+        users.router,
         reports.router,
         admin.router,
         bot_webhook.router,

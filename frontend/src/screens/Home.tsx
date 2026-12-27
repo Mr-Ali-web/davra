@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { formatNum, formatWeekRange, levelTitle } from '../lib/format'
 import { useStore } from '../state/store'
-import { IconBolt, IconChevronRight, IconCrown, IconInfo, IconUsers, IconX } from '../components/Icons'
+import { IconBolt, IconChevronRight, IconCrown, IconGlobe, IconInfo, IconSwords, IconUsers, IconX } from '../components/Icons'
 import { Avatar, Button, Card, Chip, ErrorBox, ProgressBar } from '../components/ui'
 import { RulesSheet } from '../components/RulesSheet'
 
@@ -141,6 +141,33 @@ export function Home() {
           </Button>
         </Card>
       )}
+
+      <div className="mb-5 grid grid-cols-2 gap-3">
+        <button
+          type="button"
+          onClick={() => navigate({ name: 'arena' })}
+          className="group relative overflow-hidden rounded-3xl border border-coral/30 bg-gradient-to-br from-coral/25 via-ink-800 to-ink-850 p-4 text-left transition active:scale-[0.98]"
+        >
+          <div className="pointer-events-none absolute -right-6 -top-8 h-24 w-24 rounded-full bg-coral/30 blur-2xl transition group-hover:bg-coral/45" />
+          <span className="relative flex h-10 w-10 items-center justify-center rounded-2xl bg-coral/20 text-coral">
+            <IconSwords className="h-5 w-5" />
+          </span>
+          <p className="relative mt-3 font-display text-[15px] leading-tight text-cream">Arena</p>
+          <p className="relative mt-0.5 text-[11px] text-mute">Duelga chaqir, g&apos;alaba qozon</p>
+        </button>
+        <button
+          type="button"
+          onClick={() => navigate({ name: 'world' })}
+          className="group relative overflow-hidden rounded-3xl border border-sky/30 bg-gradient-to-br from-sky/25 via-ink-800 to-ink-850 p-4 text-left transition active:scale-[0.98]"
+        >
+          <div className="pointer-events-none absolute -right-6 -top-8 h-24 w-24 rounded-full bg-sky/30 blur-2xl transition group-hover:bg-sky/45" />
+          <span className="relative flex h-10 w-10 items-center justify-center rounded-2xl bg-sky/20 text-sky">
+            <IconGlobe className="h-5 w-5" />
+          </span>
+          <p className="relative mt-3 font-display text-[15px] leading-tight text-cream">Dunyo xaritasi</p>
+          <p className="relative mt-0.5 text-[11px] text-mute">Mavsumda hudud egallang</p>
+        </button>
+      </div>
 
       <div className="mb-3 flex items-center justify-between">
         <h3 className="font-display text-base text-cream">Bugungi o&apos;yinlar</h3>

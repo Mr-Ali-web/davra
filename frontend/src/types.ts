@@ -20,6 +20,28 @@ export interface CrewSummary {
   member_count: number
 }
 
+export interface UserStats {
+  battles_played: number
+  correct_answers: number
+  active_days: number
+  duels_played: number
+  duels_won: number
+  duels_lost: number
+  duels_drawn: number
+  in_crew: boolean
+  level: number
+}
+
+export interface Achievement {
+  key: string
+  title: string
+  description: string
+  icon: string
+  target: number
+  progress: number
+  unlocked: boolean
+}
+
 export interface Profile {
   id: number
   telegram_id: number
@@ -35,6 +57,102 @@ export interface Profile {
   next_level_xp: number
   created_at: string
   crew: CrewSummary | null
+  stats?: UserStats
+  achievements?: Achievement[]
+}
+
+export interface PublicProfile {
+  id: number
+  name: string
+  avatar: string
+  username: string | null
+  total_xp: number
+  level: number
+  level_xp: number
+  level_span: number
+  next_level_xp: number
+  crew: { id: number; name: string } | null
+  stats: UserStats
+  achievements: Achievement[]
+}
+
+export interface DuelUser {
+  id: number
+  name: string
+  avatar: string
+  username: string | null
+  level: number
+}
+
+export type DuelStatus = 'pending' | 'accepted' | 'declined' | 'completed' | 'expired'
+
+export interface Duel {
+  id: number
+  status: DuelStatus
+  challenge_id: number
+  date: string | null
+  theme: string | null
+  my_role: 'creator' | 'opponent'
+  creator: DuelUser | null
+  opponent: DuelUser | null
+  my_finished: boolean
+  opponent_finished: boolean
+  my_xp: number | null
+  opponent_xp: number | null
+  winner_id: number | null
+  result: 'win' | 'loss' | 'draw' | null
+  xp_bonus: number
+  can_accept: boolean
+  can_decline: boolean
+  created_at: string
+  accepted_at: string | null
+  finished_at: string | null
+}
+
+export interface DuelsData {
+  today: {
+    challenge_id: number
+    theme: string | null
+    question_count: number
+    my_attempt: { finished: boolean; xp: number | null } | null
+  } | null
+  incoming: Duel[]
+  outgoing: Duel[]
+  active: Duel[]
+  history: Duel[]
+  stats: { duels_played: number; duels_won: number; duels_lost: number; duels_drawn: number }
+}
+
+export interface UserSearchItem {
+  id: number
+  name: string
+  avatar: string
+  username: string | null
+}
+
+export interface SeasonCrew {
+  crew_id: number
+  name: string
+  season_xp: number
+  days_participated: number
+  member_count: number
+  rank: number
+  prev_rank: number | null
+  rank_delta: number | null
+  is_mine: boolean
+}
+
+export interface SeasonData {
+  season: {
+    key: string
+    name: string
+    start: string
+    end: string
+    days_total: number
+    days_left: number
+  }
+  crews: SeasonCrew[]
+  my_crew: SeasonCrew | null
 }
 
 export interface AuthResponse {
@@ -304,9 +422,12 @@ export interface FlaggedAttempt {
 
 export type Route =
   | { name: 'home' }
+  | { name: 'arena' }
+  | { name: 'world' }
   | { name: 'crew' }
   | { name: 'leaderboard' }
   | { name: 'profile' }
+  | { name: 'user'; userId: number }
   | { name: 'admin' }
   | { name: 'brain' }
   | { name: 'social' }

@@ -10,9 +10,12 @@ import { SocialBattle } from './screens/SocialBattle'
 import { ResultScreen } from './screens/ResultScreen'
 import { Leaderboard } from './screens/Leaderboard'
 import { Profile } from './screens/Profile'
+import { Arena } from './screens/Arena'
+import { World } from './screens/World'
+import { UserProfile } from './screens/UserProfile'
 import { Admin } from './screens/Admin'
 
-const TAB_ROUTES = new Set(['home', 'crew', 'leaderboard', 'profile'])
+const TAB_ROUTES = new Set(['home', 'arena', 'crew', 'leaderboard', 'profile'])
 
 export default function App() {
   const { status, error, user, route, reboot } = useStore()
@@ -39,6 +42,12 @@ export default function App() {
       case 'home':
         content = <Home />
         break
+      case 'arena':
+        content = <Arena />
+        break
+      case 'world':
+        content = <World />
+        break
       case 'crew':
         content = <CrewScreen />
         break
@@ -47,6 +56,9 @@ export default function App() {
         break
       case 'profile':
         content = <Profile />
+        break
+      case 'user':
+        content = <UserProfile userId={route.userId} />
         break
       case 'admin':
         content = <Admin />

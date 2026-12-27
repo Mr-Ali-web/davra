@@ -46,3 +46,7 @@ class ReportIn(BaseModel):
 
 class AdminResolveIn(BaseModel):
     status: Literal["resolved", "dismissed"]
+
+
+class DuelCreateIn(BaseModel):
+    opponent_id: int = Field(ge=1)

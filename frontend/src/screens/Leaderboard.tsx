@@ -4,7 +4,7 @@ import { track } from '../lib/analytics'
 import { addDays, formatNum, formatWeekRange, mondayOf } from '../lib/format'
 import { useStore } from '../state/store'
 import type { LeaderboardData, LeaderboardRow } from '../types'
-import { IconChevronLeft, IconChevronRight, IconCrown, IconTrophy } from '../components/Icons'
+import { IconChevronLeft, IconChevronRight, IconCrown, IconGlobe, IconTrophy } from '../components/Icons'
 import { Avatar, Button, Card, Chip, ErrorBox, Spinner } from '../components/ui'
 
 const PODIUM_ORDER = [1, 0, 2]
@@ -81,6 +81,21 @@ export function Leaderboard() {
           <IconTrophy className="h-6 w-6" />
         </span>
       </header>
+
+      <button
+        type="button"
+        onClick={() => navigate({ name: 'world' })}
+        className="mb-4 flex w-full items-center gap-3 rounded-2xl border border-sky/25 bg-gradient-to-r from-sky/18 via-ink-800 to-ink-850 px-4 py-3 text-left transition active:scale-[0.99]"
+      >
+        <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-sky/20 text-sky">
+          <IconGlobe className="h-5 w-5" />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block font-display text-sm text-cream">Dunyo xaritasi</span>
+          <span className="block text-[11px] text-mute">Mavsum jadvali va hududlar</span>
+        </span>
+        <IconChevronRight className="h-4 w-4 text-mute" />
+      </button>
 
       <div className="mb-4 flex items-center justify-between gap-2 rounded-2xl border border-white/8 bg-ink-850/70 p-1.5">
         <button

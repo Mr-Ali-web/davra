@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 from ..config import Settings, get_settings
 from ..db import get_db
 from ..deps import get_current_user
+from ..duel_ops import resolve_due_duels
 from ..errors import AppError
 from ..models import Answer, Attempt, Challenge, Crew, Question, User
 from ..schemas import AnswerIn, AttemptCreateIn
@@ -265,6 +266,9 @@ def _answer_brain(
             attempt.flagged = True
             attempt.flag_reason = "too_fast"
     db.commit()
+    if finished:
+        if resolve_due_duels(db, local_today(settings.timezone, now), attempt.user_id):
+            db.commit()
 
     next_question = (
         question_public(questions[attempt.answered_count]) if not finished else None

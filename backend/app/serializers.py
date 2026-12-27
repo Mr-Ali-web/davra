@@ -5,6 +5,7 @@ from datetime import date, datetime, timedelta, timezone
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
+from .achievements import build_achievements, user_stats
 from .bot import invite_link
 from .config import Settings
 from .models import Attempt, Challenge, Crew, Membership, User
@@ -152,6 +153,7 @@ def serialize_profile(db: Session, user: User, settings: Settings) -> dict:
                     or 0
                 ),
             }
+    stats = user_stats(db, user.id)
     return {
         **serialize_user(user),
         "is_admin": user.telegram_id in settings.admin_telegram_ids,
@@ -161,4 +163,32 @@ def serialize_profile(db: Session, user: User, settings: Settings) -> dict:
         "level_span": level.span,
         "next_level_xp": level.next_threshold,
         "crew": crew_summary,
+        "stats": stats,
+        "achievements": build_achievements(stats),
+    }
+
+
+def serialize_public_profile(db: Session, user: User, settings: Settings) -> dict:
+    total = user_total_xp(db, user.id)
+    level = level_for_xp(total)
+    membership = active_membership(db, user.id)
+    crew_summary = None
+    if membership is not None:
+        crew = db.get(Crew, membership.crew_id)
+        if crew is not None:
+            crew_summary = {"id": crew.id, "name": crew.name}
+    stats = user_stats(db, user.id)
+    return {
+        "id": user.id,
+        "name": user.name,
+        "avatar": user.avatar,
+        "username": user.username,
+        "total_xp": total,
+        "level": level.level,
+        "level_xp": level.current,
+        "level_span": level.span,
+        "next_level_xp": level.next_threshold,
+        "crew": crew_summary,
+        "stats": stats,
+        "achievements": build_achievements(stats),
     }

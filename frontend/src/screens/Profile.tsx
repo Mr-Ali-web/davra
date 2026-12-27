@@ -14,6 +14,7 @@ import {
   IconUsers,
 } from '../components/Icons'
 import { Avatar, Button, Card, Chip, ErrorBox, ProgressBar, Sheet, Spinner } from '../components/ui'
+import { AchievementGrid } from '../components/Achievements'
 import { RulesSheet } from '../components/RulesSheet'
 
 export function Profile() {
@@ -145,7 +146,43 @@ export function Profile() {
         </div>
       </Card>
 
-      <div className="mb-2 flex items-center justify-between">
+      {user.stats ? (
+        <Card className="mt-4 p-4">
+          <h2 className="mb-3 font-display text-base text-cream">Statistika</h2>
+          <div className="grid grid-cols-4 gap-2">
+            <div className="rounded-2xl bg-ink-850/70 px-2 py-2.5 text-center">
+              <p className="font-display text-base text-cream">{user.stats.battles_played}</p>
+              <p className="text-[10px] text-mute">Bellashuv</p>
+            </div>
+            <div className="rounded-2xl bg-ink-850/70 px-2 py-2.5 text-center">
+              <p className="font-display text-base text-cream">{user.stats.correct_answers}</p>
+              <p className="text-[10px] text-mute">To‘g‘ri</p>
+            </div>
+            <div className="rounded-2xl border border-coral/20 bg-coral/10 px-2 py-2.5 text-center">
+              <p className="font-display text-base text-lime">{user.stats.duels_won}</p>
+              <p className="text-[10px] text-mute">Duel g‘alaba</p>
+            </div>
+            <div className="rounded-2xl bg-ink-850/70 px-2 py-2.5 text-center">
+              <p className="font-display text-base text-cream">{user.stats.duels_played}</p>
+              <p className="text-[10px] text-mute">Duel</p>
+            </div>
+          </div>
+        </Card>
+      ) : null}
+
+      {user.achievements && user.achievements.length > 0 ? (
+        <Card className="mt-4 p-4">
+          <div className="mb-3 flex items-center justify-between">
+            <h2 className="font-display text-base text-cream">Yutuqlar</h2>
+            <span className="text-[11px] text-mute">
+              {user.achievements.filter((a) => a.unlocked).length}/{user.achievements.length}
+            </span>
+          </div>
+          <AchievementGrid achievements={user.achievements} />
+        </Card>
+      ) : null}
+
+      <div className="mb-2 mt-5 flex items-center justify-between">
         <h2 className="font-display text-base text-cream">O‘yin tarixi</h2>
         <span className="text-[11px] text-mute">oxirgi 30 ta</span>
       </div>

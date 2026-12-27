@@ -7,7 +7,7 @@ from datetime import date, timedelta
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from .models import Answer, Attempt, Challenge, Crew, Membership
+from .models import Answer, Attempt, Challenge, Crew, Membership, XpLedger
 
 BRAIN_CORRECT_XP = 100
 BRAIN_SPEED_BONUS_PER_SECOND = 3
@@ -92,8 +92,16 @@ def weekly_board(
     monday: date,
     exclude_attempt_id: int | None = None,
 ) -> list[dict]:
-    end = monday + timedelta(days=6)
-    entries = _daily_entries(db, monday, end, exclude_attempt_id=exclude_attempt_id)
+    return range_board(db, monday, monday + timedelta(days=6), exclude_attempt_id=exclude_attempt_id)
+
+
+def range_board(
+    db: Session,
+    start: date,
+    end: date,
+    exclude_attempt_id: int | None = None,
+) -> list[dict]:
+    entries = _daily_entries(db, start, end, exclude_attempt_id=exclude_attempt_id)
     crews: dict[int, dict] = {}
     for (crew_id, _day), entry in entries.items():
         item = crews.setdefault(
@@ -155,10 +163,13 @@ def crew_rank(db: Session, crew_id: int, monday: date, exclude_attempt_id: int |
 
 
 def user_total_xp(db: Session, user_id: int) -> int:
-    total = db.scalar(
+    attempt_xp = db.scalar(
         select(func.coalesce(func.sum(Attempt.xp), 0)).where(Attempt.user_id == user_id)
     )
-    return int(total or 0)
+    bonus_xp = db.scalar(
+        select(func.coalesce(func.sum(XpLedger.amount), 0)).where(XpLedger.user_id == user_id)
+    )
+    return int(attempt_xp or 0) + int(bonus_xp or 0)
 
 
 def settle_social_challenge(db: Session, challenge: Challenge, min_participants: int) -> None:

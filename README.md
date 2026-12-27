@@ -1,7 +1,9 @@
 # DAVRA — Play together. Rise together. Rule your world.
 
 DAVRA — Telegram Mini App: jamoaviy social gaming platforma. Har kuni 2 daqiqalik
-**Brain Battle**, crew bilan **Social Battle**, jamoaviy **Crew** va haftalik reyting.
+**Brain Battle**, crew bilan **Social Battle**, **Arena** duel'lari (Social War),
+jamoaviy **Crew**, haftalik reyting, oylik **mavsum va Dunyo xaritasi**, statistika,
+yutuqlar va ochiq o'yinchi profillari.
 
 ## Tuzilma
 
@@ -23,7 +25,16 @@ frontend/vercel.json  Vercel rewrites (frontend)
 - **Crew** — 3–10 kishi, 8 belgili taklif kodi. Har kuni eng yaxshi 5 a'zo XPsi jamoa
   hisobiga qo'shiladi. Haftalik reyting dushanba–yakshanba; durangda ko'proq kun
   qatnashgan jamoa yuqorida. Jamoa almashsa, eski XP eski jamoada qoladi.
-- **XP → Level** — keyingi daraja uchun 100 × (L − 1)² XP.
+- **Duel (Arena)** — istalgan o'yinchini bugungi Brain Battle'ga chaqirish; raqib qabul
+  qilgach ikkalasi o'ynaydi, ko'proq XP yig'gan yutadi (teng bo'lsa durang). Har
+  ishtirokchiga +3 XP, g'olibga +8 XP (`xp_ledger`da bir marta yoziladi). Kun tugasa
+  tugallanmagan duel `expired` bo'ladi; o'ynaganlar +3 XP oladi.
+- **Mavsum / Dunyo xaritasi** — kalendar oyi. Crew mavsum XPsi kunlik crew hisoblari
+  yig'indisi; o'rin o'zgarishi oldingi oy yakuniy jadvali bilan solishtiriladi.
+- **Yutuqlar** — 8 ta (birinchi bellashuv, 10/50 to'g'ri javob, birinchi duel, duel
+  g'alabasi, crew a'zoligi, 7 faol kun, 5-daraja).
+- **XP → Level** — keyingi daraja uchun 100 × (L − 1)² XP. Umumiy XP = urinishlar XPsi +
+  `xp_ledger` bonuslari.
 - **Kontent** — 14 kunlik zaxira: 70 Brain (5 × 14 kun) va 14 Social savol
   (`backend/content/*.json`). Bo'sh bazada server birinchi ishga tushganda bugundan
   boshlab seed qiladi.
@@ -47,6 +58,14 @@ frontend/vercel.json  Vercel rewrites (frontend)
 | POST | `/api/crews/join` | Kod bilan qo'shilish |
 | POST | `/api/crews/leave` | Crew'dan chiqish |
 | GET | `/api/leaderboard?week=YYYY-MM-DD` | Haftalik reyting (ISO hafta yoki dushanba sanasi) |
+| GET | `/api/seasons/current` | Joriy mavsum, crew jadvali va o'rin o'zgarishi |
+| POST | `/api/duels` | Duel chaqiruvi (`{opponent_id}`) (201) |
+| GET | `/api/duels` | Duel'lar: bugun, kiruvchi, chiquvchi, faol, tarix, statistika |
+| GET | `/api/duels/{id}` | Duel tafsiloti (ishtirokchilarga) |
+| POST | `/api/duels/{id}/accept` | Duelni qabul qilish (faqat raqib) |
+| POST | `/api/duels/{id}/decline` | Duelni rad etish (faqat raqib) |
+| GET | `/api/users/search?q=` | O'yinchilarni ism/username bo'yicha izlash |
+| GET | `/api/users/{id}` | Ochiq profil: statistika va yutuqlar |
 | POST | `/api/reports` | Shikoyat (201) |
 | GET | `/api/admin/summary` | Admin: umumiy statistika |
 | GET | `/api/admin/reports?status=open` | Admin: shikoyatlar |
@@ -137,10 +156,18 @@ uv run python bot_setup.py setup \
    ixtiyoriy `VITE_POSTHOG_KEY` va `VITE_POSTHOG_HOST`.
 4. Bot menyu tugmasini Mini App URL'ga (`bot_setup.py setup --web-app-url ...`) ulang.
 
+## Hujjatlar
+
+- `docs/PRD.md` — mahsulot talablari va MVP chegarasi
+- `docs/ARCHITECTURE.md` — arxitektura, modellar, API va duel/mavsum mantiqi
+- `docs/DESIGN_SYSTEM.md` — dizayn tizimi va ekranlar
+- `docs/BUSINESS.md` — biznes model va o'sish ko'rsatkichlari
+- `docs/ROADMAP.md` — hozir / keyingi / 2027 rejalari
+
 ## Testlar va tekshiruvlar
 
 ```bash
-cd backend && uv run pytest          # 21 test: auth, crews, brain, social/leaderboard, reports/admin
+cd backend && uv run pytest          # 25 test: auth, crews, brain, social/leaderboard, duels, mavsum, profillar, reports/admin
 cd frontend && npm run build         # tsc --noEmit && vite build
 ```
 

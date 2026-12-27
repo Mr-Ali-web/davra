@@ -214,3 +214,42 @@ export const IconExternal = (p: IconProps) => (
     <path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
   </Svg>
 )
+
+export const IconSwords = (p: IconProps) => (
+  <Svg {...p}>
+    <path d="m14.5 17.5 3 3L21 17l-3-3" />
+    <path d="m3 7 4.5-4.5h4L21 12" />
+    <path d="M3 7v4l9.5 9.5" />
+    <path d="m8 8 8 8" />
+  </Svg>
+)
+
+export const IconGlobe = (p: IconProps) => (
+  <Svg {...p}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M3 12h18" />
+    <path d="M12 3c2.5 2.5 3.8 5.5 3.8 9S14.5 18.5 12 21c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3Z" />
+  </Svg>
+)
+
+export const IconTarget = (p: IconProps) => (
+  <Svg {...p}>
+    <circle cx="12" cy="12" r="9" />
+    <circle cx="12" cy="12" r="5" />
+    <circle cx="12" cy="12" r="1" />
+  </Svg>
+)
+
+export const IconMedal = (p: IconProps) => (
+  <Svg {...p}>
+    <circle cx="12" cy="15" r="5" />
+    <path d="m8 3 4 6 4-6" />
+  </Svg>
+)
+
+export const IconTrendingUp = (p: IconProps) => (
+  <Svg {...p}>
+    <path d="m3 17 6-6 4 4 8-8" />
+    <path d="M15 7h6v6" />
+  </Svg>
+)
