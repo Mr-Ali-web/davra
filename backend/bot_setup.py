@@ -8,6 +8,7 @@ Usage:
     uv run python bot_setup.py setup --web-app-url https://davra.vercel.app
     uv run python bot_setup.py setup --web-app-url https://davra.vercel.app \
         --webhook-url https://davra-api.onrender.com/api/telegram/webhook
+    uv run python bot_setup.py profile
     uv run python bot_setup.py delete-webhook
 """
 
@@ -17,6 +18,7 @@ import argparse
 import json
 import secrets
 import sys
+from pathlib import Path
 
 from app.bot import BotApiError, call_bot_api
 from app.config import get_settings
@@ -28,6 +30,18 @@ COMMANDS = [
 ]
 
 MENU_TEXT = "DAVRA — har kuni o'yna, jamoa bo'lib g'alaba qozon!"
+
+DESCRIPTION = (
+    "DAVRA — do'stlaringiz bilan har kuni o'ynaydigan bellashuv o'yini.\n\n"
+    "🎯 Har kuni yangi savollar va vazifalar\n"
+    "⚡ Brain Battle — mantiq va tezlik bellashuvi\n"
+    "🤝 Social Battle — do'stlar bilan jonli duel\n"
+    "👥 Jamoa tuzib, birgalikda XP to'plang\n"
+    "🏆 Reytingda birinchi bo'ling\n\n"
+    "Ilovani ochish uchun «DAVRA'ni ochish» tugmasini bosing yoki /app yuboring."
+)
+
+PHOTO_PATH = Path(__file__).resolve().parent.parent / "public" / "generated" / "davra-bot.jpg"
 
 
 def _token() -> tuple[str, str]:
@@ -58,6 +72,32 @@ def cmd_me(_args: argparse.Namespace) -> None:
     )
 
 
+def apply_profile(token: str, photo_path: Path | None = None) -> dict:
+    call_bot_api(token, "setMyDescription", {"description": DESCRIPTION})
+    call_bot_api(token, "setMyShortDescription", {"short_description": MENU_TEXT})
+    result: dict = {"description": "set", "short_description": "set"}
+    path = photo_path or PHOTO_PATH
+    if path.is_file():
+        call_bot_api(
+            token,
+            "setMyProfilePhoto",
+            {"photo": {"type": "static", "photo": "attach://profile_photo"}},
+            files={"profile_photo": (path.name, path.read_bytes(), "image/jpeg")},
+            timeout=30.0,
+        )
+        result["photo"] = path.name
+    else:
+        result["photo"] = f"skipped (not found: {path})"
+    return result
+
+
+def cmd_profile(args: argparse.Namespace) -> None:
+    token, env_name = _token()
+    photo_path = Path(args.photo) if args.photo else None
+    result = {"env": env_name, **apply_profile(token, photo_path)}
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+
+
 def cmd_setup(args: argparse.Namespace) -> None:
     token, env_name = _token()
     me = call_bot_api(token, "getMe")
@@ -68,8 +108,7 @@ def cmd_setup(args: argparse.Namespace) -> None:
     call_bot_api(token, "setMyCommands", {"commands": COMMANDS})
     result["commands"] = [c["command"] for c in COMMANDS]
 
-    call_bot_api(token, "setMyDescription", {"description": "DAVRA — jamoa bilan o'ynang, XP to'plang, reytingda birinchi bo'ling."})
-    call_bot_api(token, "setMyShortDescription", {"short_description": MENU_TEXT})
+    result.update(apply_profile(token, Path(args.photo) if args.photo else None))
 
     if web_app_url:
         call_bot_api(
@@ -112,7 +151,11 @@ def main() -> None:
     setup.add_argument("--web-app-url", default=None, help="Mini App URL (masalan https://davra.vercel.app)")
     setup.add_argument("--webhook-url", default=None, help="Webhook URL (masalan https://davra-api.onrender.com/api/telegram/webhook)")
     setup.add_argument("--webhook-secret", default=None)
+    setup.add_argument("--photo", default=None, help="Profil rasmi (JPEG) yo'li")
     setup.set_defaults(func=cmd_setup)
+    profile = sub.add_parser("profile", help="Bot tavsifi, qisqa tavsif va profil rasmini o'rnatish")
+    profile.add_argument("--photo", default=None, help="Profil rasmi (JPEG) yo'li")
+    profile.set_defaults(func=cmd_profile)
     sub.add_parser("delete-webhook", help="Webhookni o'chirish").set_defaults(func=cmd_delete_webhook)
     args = parser.parse_args()
     try:

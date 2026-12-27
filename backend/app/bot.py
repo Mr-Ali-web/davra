@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import logging
 import os
 import time
@@ -29,15 +30,26 @@ def _env_proxy() -> str | None:
     return None
 
 
-def call_bot_api(token: str, method: str, payload: dict | None = None, timeout: float = 15.0):
+def call_bot_api(token: str, method: str, payload: dict | None = None, timeout: float = 15.0, files: dict | None = None):
     """Call a Telegram Bot API method. Never logs the token."""
     try:
         # Built explicitly so a bracketed IPv6 entry in NO_PROXY cannot break client creation.
         with httpx.Client(timeout=timeout, proxy=_env_proxy(), trust_env=False) as client:
-            response = client.post(
-                f"{TELEGRAM_API}/bot{token}/{method}",
-                json=payload or {},
-            )
+            if files:
+                data = {
+                    key: json.dumps(value) if isinstance(value, (dict, list)) else str(value)
+                    for key, value in (payload or {}).items()
+                }
+                response = client.post(
+                    f"{TELEGRAM_API}/bot{token}/{method}",
+                    data=data,
+                    files=files,
+                )
+            else:
+                response = client.post(
+                    f"{TELEGRAM_API}/bot{token}/{method}",
+                    json=payload or {},
+                )
         data = response.json()
     except (httpx.HTTPError, httpx.InvalidURL, ValueError) as exc:
         raise BotApiError(method, "network error") from exc
