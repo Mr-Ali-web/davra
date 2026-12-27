@@ -103,13 +103,30 @@ uv run python bot_setup.py setup \
 # chiqqan webhook secret'ini Render'da TELEGRAM_WEBHOOK_SECRET ga qo'ying
 ```
 
+## Hozirgi deploy (jonli)
+
+- Backend (Render, free): https://davra-api.onrender.com (`/health`)
+- Frontend / Mini App (Vercel): https://frontend-six-rho-88.vercel.app
+- Bot: @Davraga_bot — webhook `/api/telegram/webhook`, menyu tugmasi Mini App'ga ulangan
+- Repo: https://github.com/Mr-Ali-web/davra (public — Render ommaviy repo'dan o'qiydi)
+- Baza: Render ish maydonidagi `namuna-bot-db` instansiyasida alohida `davra` bazasi.
+  Render bepul tarifida bitta ish maydoniga bitta bepul Postgres beriladi, shu sababli
+  DAVRA o'z bazasini shu instansiyada yaratadi: start buyrug'i avval `python bootstrap_db.py`
+  ni bajaradi (baza yo'q bo'lsa `DB_ADMIN_URL` orqali `CREATE DATABASE davra`), keyin
+  `uvicorn` ko'tariladi. Render bepul Postgres 30 kundan keyin tugaydi
+  (`namuna-bot-db` 2026-12-23 da yaratilgan). Bepul web service 15 daqiqa bo'sh turgach
+  uxlaydi, keyingi birinchi so'rov ~1 daqiqa kutadi.
+
 ## Deploy (bepul tariflar)
 
-1. **Baza** — Supabase yoki Render Postgres. `DATABASE_URL` ni backend'ga bering
-   (`postgres://` avtomatik `postgresql+psycopg://` ga o'giriladi).
+1. **Baza** — Render Postgres yoki Supabase. `DATABASE_URL` ni backend'ga bering
+   (`postgres://` avtomatik `postgresql+psycopg://` ga o'giriladi). Mavjud instansiyada
+   yangi baza kerak bo'lsa: `DB_ADMIN_URL` (o'sha instansiyaning mavjud bazasiga ulanish)
+   qo'yiladi — `bootstrap_db.py` start paytida bazani yaratadi.
 2. **Backend (Render)** — repo'dagi `render.yaml` Blueprint sifatida ulanadi yoki qo'lda:
    Root Directory `backend`, Build `pip install -r requirements.txt`,
-   Start `uvicorn app.main:app --host 0.0.0.0 --port $PORT`, Health `/health`.
+   Start `python bootstrap_db.py && uvicorn app.main:app --host 0.0.0.0 --port $PORT`,
+   Health `/health`, `PYTHON_VERSION=3.11.11`.
    Environment: `DATABASE_URL`, `DAVRA_API` (Vault'dan), `SESSION_SECRET`,
    `ADMIN_TELEGRAM_IDS`, `BOT_USERNAME`, `WEB_APP_URL`, `TELEGRAM_WEBHOOK_SECRET`,
    `CORS_ORIGINS=https://<frontend-domen>`, `APP_ENV=production`, `ALLOW_DEV_AUTH=0`.
