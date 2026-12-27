@@ -15,7 +15,7 @@ import { World } from './screens/World'
 import { UserProfile } from './screens/UserProfile'
 import { Admin } from './screens/Admin'
 
-const TAB_ROUTES = new Set(['home', 'arena', 'crew', 'leaderboard', 'profile'])
+const TAB_ROUTES = new Set(['home', 'arena', 'crew', 'leaderboard', 'profile', 'world', 'user'])
 
 export default function App() {
   const { status, error, user, route, reboot } = useStore()
