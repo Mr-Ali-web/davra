@@ -1,14 +1,34 @@
-import WebApp from '@twa-dev/sdk'
+import sdk from '@twa-dev/sdk'
 
-const tg =
+type TelegramWebApp = {
+  initData: string
+  initDataUnsafe?: { start_param?: string }
+  ready: () => void
+  expand: () => void
+  setHeaderColor: (color: string) => void
+  setBackgroundColor: (color: string) => void
+  disableVerticalSwipes?: () => void
+  openTelegramLink: (url: string) => void
+  HapticFeedback: {
+    impactOccurred: (style: string) => void
+    notificationOccurred: (type: string) => void
+  }
+}
+
+const fromSdk = sdk as unknown as { default?: TelegramWebApp } & Partial<TelegramWebApp>
+const fromWindow =
   typeof window !== 'undefined'
-    ? (window as unknown as { Telegram?: { WebApp?: unknown } }).Telegram?.WebApp
+    ? (window as unknown as { Telegram?: { WebApp?: TelegramWebApp } }).Telegram?.WebApp
     : undefined
+const WebApp =
+  fromWindow ??
+  fromSdk.default ??
+  (typeof fromSdk.initData === 'string' ? (fromSdk as TelegramWebApp) : undefined)
 
-export const isTelegram = Boolean(tg && WebApp.initData && WebApp.initData.length > 0)
+export const isTelegram = Boolean(WebApp?.initData && WebApp.initData.length > 0)
 
 export function initTelegram(): void {
-  if (!isTelegram) return
+  if (!WebApp || !isTelegram) return
   try {
     WebApp.ready()
     WebApp.expand()
@@ -21,12 +41,12 @@ export function initTelegram(): void {
 }
 
 export function getInitData(): string {
-  return isTelegram ? WebApp.initData : ''
+  return WebApp && isTelegram ? WebApp.initData : ''
 }
 
 export function getStartParam(): string {
   let param = ''
-  if (isTelegram) {
+  if (WebApp && isTelegram) {
     try {
       param = WebApp.initDataUnsafe?.start_param || ''
     } catch {
@@ -40,7 +60,7 @@ export function getStartParam(): string {
 }
 
 export function openTelegramLink(url: string): void {
-  if (isTelegram) {
+  if (WebApp && isTelegram) {
     try {
       WebApp.openTelegramLink(url)
       return
@@ -80,7 +100,7 @@ export async function copyText(text: string): Promise<boolean> {
 type HapticKind = 'light' | 'medium' | 'heavy' | 'success' | 'error' | 'warning'
 
 export function haptic(kind: HapticKind): void {
-  if (!isTelegram) return
+  if (!WebApp || !isTelegram) return
   try {
     if (kind === 'success' || kind === 'error' || kind === 'warning') {
       WebApp.HapticFeedback.notificationOccurred(kind)
